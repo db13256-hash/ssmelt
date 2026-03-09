@@ -27,7 +27,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-	[Info("OxidationSmelting", "kasvoton", "1.4.14")]
+	[Info("OxidationSmelting", "kasvoton", "1.4.16")]
 
 	public class OxidationSmelting : RustPlugin
 	{
@@ -134,8 +134,11 @@ namespace Oxide.Plugins
 					Oven.inventory.OnCycle(0.5f);
 					if (Slot) Slot.SendMessage("Cook", 0.5f, SendMessageOptions.DontRequireReceiver);
 
-					Fuel.fuel -= 0.5f * (Oven.cookingTemperature / 200f);
-					if (Fuel.fuel <= 0f) Oven.ConsumeFuel(Fuel, Burnable);
+					if (Fuel != null)
+					{
+						Fuel.fuel -= 0.5f * (Oven.cookingTemperature / 200f);
+						if (Fuel.fuel <= 0f) Oven.ConsumeFuel(Fuel, Burnable);
+					}
 				}
 			}
 		}
@@ -238,6 +241,9 @@ namespace Oxide.Plugins
 
 		protected void ValidateSettings()
 		{
+			foreach (string Oven in Ovens)
+				Settings.Ovens.TryAdd(Oven, new SettingsObject.OvenSettings());
+
 			foreach (KeyValuePair<string, SettingsObject.OvenSettings> kvp in Settings.Ovens)
 				kvp.Value.Multiplier = kvp.Value.Multiplier.Clamp(1, 100);
 
@@ -341,6 +347,7 @@ namespace Oxide.Plugins
 		{
 			"bbq.deployed",
 			"campfire",
+			"electricfurnace.deployed",
 			"fireplace.deployed",
 			"furnace.large",
 			"furnace",
