@@ -27,7 +27,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-	[Info("OxidationSmelting", "kasvoton", "1.4.15")]
+	[Info("OxidationSmelting", "kasvoton", "1.4.16")]
 
 	public class OxidationSmelting : RustPlugin
 	{
@@ -241,6 +241,9 @@ namespace Oxide.Plugins
 
 		protected void ValidateSettings()
 		{
+			foreach (string Oven in Ovens)
+				Settings.Ovens.TryAdd(Oven, new SettingsObject.OvenSettings());
+
 			foreach (KeyValuePair<string, SettingsObject.OvenSettings> kvp in Settings.Ovens)
 				kvp.Value.Multiplier = kvp.Value.Multiplier.Clamp(1, 100);
 
